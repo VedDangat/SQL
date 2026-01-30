@@ -1,0 +1,383 @@
+Microsoft Windows [Version 10.0.22621.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\om sai>MYSQL -U ROOT -P
+MYSQL: [ERROR] MYSQL: option '-P' requires an argument.
+
+C:\Users\om sai>mysql -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 13
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database emp;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| emp                |
+| information_schema |
+| mysql              |
+| new_schema         |
+| performance_schema |
+| school             |
+| stud               |
+| student            |
+| students           |
+| sys                |
+| ved                |
+| wellness           |
++--------------------+
+13 rows in set (0.01 sec)
+
+mysql> use emp;
+Database changed
+mysql> create table employee(id int,name varchar(20),role varchar(20), contact int, salary int);
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> desc employee;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| id      | int         | YES  |     | NULL    |       |
+| name    | varchar(20) | YES  |     | NULL    |       |
+| role    | varchar(20) | YES  |     | NULL    |       |
+| contact | int         | YES  |     | NULL    |       |
+| salary  | int         | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> insert into employee values(101,"ved","data",123456,15000)
+    -> ,(102,"aayush","backend",4536890,16000),
+    -> (103,"aasish","frontend",0975489,14000);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++------+--------+----------+---------+--------+
+| id   | name   | role     | contact | salary |
++------+--------+----------+---------+--------+
+|  101 | ved    | data     |  123456 |  15000 |
+|  102 | aayush | backend  | 4536890 |  16000 |
+|  103 | aasish | frontend |  975489 |  14000 |
++------+--------+----------+---------+--------+
+3 rows in set (0.00 sec)
+
+mysql> alter table employee add column address varchar(20);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> update employee set address="pune" where name="ved";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set address="pune" where name="aasish";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set address="gujrat" where name="aayush";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++------+--------+----------+---------+--------+---------+
+| id   | name   | role     | contact | salary | address |
++------+--------+----------+---------+--------+---------+
+|  101 | ved    | data     |  123456 |  15000 | pune    |
+|  102 | aayush | backend  | 4536890 |  16000 | gujrat  |
+|  103 | aasish | frontend |  975489 |  14000 | pune    |
++------+--------+----------+---------+--------+---------+
+3 rows in set (0.00 sec)
+
+mysql> rename table employee to empp;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc empp;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| id      | int         | YES  |     | NULL    |       |
+| name    | varchar(20) | YES  |     | NULL    |       |
+| role    | varchar(20) | YES  |     | NULL    |       |
+| contact | int         | YES  |     | NULL    |       |
+| salary  | int         | YES  |     | NULL    |       |
+| address | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select *from empp;
++------+--------+----------+---------+--------+---------+
+| id   | name   | role     | contact | salary | address |
++------+--------+----------+---------+--------+---------+
+|  101 | ved    | data     |  123456 |  15000 | pune    |
+|  102 | aayush | backend  | 4536890 |  16000 | gujrat  |
+|  103 | aasish | frontend |  975489 |  14000 | pune    |
++------+--------+----------+---------+--------+---------+
+3 rows in set (0.00 sec)
+
+mysql> insert into table values(104,"soham","business",6463460,12000,"hydrabad");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table values(104,"soham","business",6463460,12000,"hydrabad")' at line 1
+mysql> insert into empp values(104,"soham","business",64630,12000,"hydrabad");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from empp;
++------+--------+----------+---------+--------+----------+
+| id   | name   | role     | contact | salary | address  |
++------+--------+----------+---------+--------+----------+
+|  101 | ved    | data     |  123456 |  15000 | pune     |
+|  102 | aayush | backend  | 4536890 |  16000 | gujrat   |
+|  103 | aasish | frontend |  975489 |  14000 | pune     |
+|  104 | soham  | business |   64630 |  12000 | hydrabad |
++------+--------+----------+---------+--------+----------+
+4 rows in set (0.00 sec)
+
+mysql> delete from empp where id=104;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from empp;
++------+--------+----------+---------+--------+---------+
+| id   | name   | role     | contact | salary | address |
++------+--------+----------+---------+--------+---------+
+|  101 | ved    | data     |  123456 |  15000 | pune    |
+|  102 | aayush | backend  | 4536890 |  16000 | gujrat  |
+|  103 | aasish | frontend |  975489 |  14000 | pune    |
++------+--------+----------+---------+--------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select max(salary) from empp;
++-------------+
+| max(salary) |
++-------------+
+|       16000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select min(salary) from empp;
++-------------+
+| min(salary) |
++-------------+
+|       14000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select sum(salary) from empp;
++-------------+
+| sum(salary) |
++-------------+
+|       45000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) from empp;
++----------+
+| count(*) |
++----------+
+|        3 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> select count(prn) from empp;
+ERROR 1054 (42S22): Unknown column 'prn' in 'field list'
+mysql> select count(id) from empp;
++-----------+
+| count(id) |
++-----------+
+|         3 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select *from empp;
++------+--------+----------+---------+--------+---------+
+| id   | name   | role     | contact | salary | address |
++------+--------+----------+---------+--------+---------+
+|  101 | ved    | data     |  123456 |  15000 | pune    |
+|  102 | aayush | backend  | 4536890 |  16000 | gujrat  |
+|  103 | aasish | frontend |  975489 |  14000 | pune    |
++------+--------+----------+---------+--------+---------+
+3 rows in set (0.00 sec)
+
+mysql> create view empinfo as select id,name,role from empp;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> desc empinfo;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int         | YES  |     | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| role  | varchar(20) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select *from empinfo;
++------+--------+----------+
+| id   | name   | role     |
++------+--------+----------+
+|  101 | ved    | data     |
+|  102 | aayush | backend  |
+|  103 | aasish | frontend |
++------+--------+----------+
+3 rows in set (0.00 sec)
+
+mysql> update from empinfo set role ="uiux" where id=103;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from empinfo set role ="uiux" where id=103' at line 1
+mysql> update empinfo set role ="uiux" where id=103;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from empinfo;
++------+--------+---------+
+| id   | name   | role    |
++------+--------+---------+
+|  101 | ved    | data    |
+|  102 | aayush | backend |
+|  103 | aasish | uiux    |
++------+--------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select *from empp;
++------+--------+---------+---------+--------+---------+
+| id   | name   | role    | contact | salary | address |
++------+--------+---------+---------+--------+---------+
+|  101 | ved    | data    |  123456 |  15000 | pune    |
+|  102 | aayush | backend | 4536890 |  16000 | gujrat  |
+|  103 | aasish | uiux    |  975489 |  14000 | pune    |
++------+--------+---------+---------+--------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select name form empp order by name asc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'empp order by name asc' at line 1
+mysql> select  name from empp order by name desc;
++--------+
+| name   |
++--------+
+| ved    |
+| aayush |
+| aasish |
++--------+
+3 rows in set (0.00 sec)
+
+mysql> select  name from empp order by name asc;
++--------+
+| name   |
++--------+
+| aasish |
+| aayush |
+| ved    |
++--------+
+3 rows in set (0.00 sec)
+
+mysql> select *from stud where salary between 14000 ans 15000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ans 15000' at line 1
+mysql> select *from empp where salary between 14000 ans 15000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ans 15000' at line 1
+mysql> select name from empp where salary between 14000 and 15000;
++--------+
+| name   |
++--------+
+| ved    |
+| aasish |
++--------+
+2 rows in set (0.00 sec)
+
+mysql> select name from empp where address in("gujrat");
++--------+
+| name   |
++--------+
+| aayush |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select name from empp where address not in("gujrat");
++--------+
+| name   |
++--------+
+| ved    |
+| aasish |
++--------+
+2 rows in set (0.00 sec)
+
+mysql> select name from empp where name like "v%";
++------+
+| name |
++------+
+| ved  |
++------+
+1 row in set (0.00 sec)
+
+mysql> select name from empp where name like "_u%";
+Empty set (0.00 sec)
+
+mysql> select name from empp where name like "s_%";
+Empty set (0.00 sec)
+
+mysql> select name from empp where name like "e_%";
+Empty set (0.00 sec)
+
+mysql> select name from empp where name like "_a%";
++--------+
+| name   |
++--------+
+| aayush |
+| aasish |
++--------+
+2 rows in set (0.00 sec)
+
+mysql> create user 'v'@'localhost' identified by 'xyz@5463';
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> select user from mysql.user;
++------------------+
+| user             |
++------------------+
+| mysql.infoschema |
+| mysql.session    |
+| mysql.sys        |
+| root             |
+| v                |
+| ved              |
++------------------+
+6 rows in set (0.00 sec)
+
+mysql> grant select,insert on emp.empp to 'v'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show grants for 'v'@'localhost';
++---------------------------------------------------------+
+| Grants for v@localhost                                  |
++---------------------------------------------------------+
+| GRANT USAGE ON *.* TO `v`@`localhost`                   |
+| GRANT SELECT, INSERT ON `emp`.`empp` TO `v`@`localhost` |
++---------------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> revoke insert on emp.empp from 'v'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show grants for'v'@'localhost';
++-------------------------------------------------+
+| Grants for v@localhost                          |
++-------------------------------------------------+
+| GRANT USAGE ON *.* TO `v`@`localhost`           |
+| GRANT SELECT ON `emp`.`empp` TO `v`@`localhost` |
++-------------------------------------------------+
+2 rows in set (0.00 sec)
+
+mysql> exit;
+Bye
+
+C:\Users\om sai>
