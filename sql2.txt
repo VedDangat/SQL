@@ -1,0 +1,462 @@
+Microsoft Windows [Version 10.0.22621.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\om sai>mysql -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database newdb;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| company            |
+| emp                |
+| information_schema |
+| mysql              |
+| new_schema         |
+| newdb              |
+| performance_schema |
+| school             |
+| stud               |
+| student            |
+| students           |
+| sys                |
+| ved                |
+| wellness           |
++--------------------+
+14 rows in set (0.04 sec)
+
+mysql> use newdb;
+Database changed
+mysql> create table employee(empno int , empname varchar(20), job varchar(20), mgr int , hierdate date, salary float, commission float, deptno int,primary key(empno));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> desc employee;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| empno      | int         | NO   | PRI | NULL    |       |
+| empname    | varchar(20) | YES  |     | NULL    |       |
+| job        | varchar(20) | YES  |     | NULL    |       |
+| mgr        | int         | YES  |     | NULL    |       |
+| hierdate   | date        | YES  |     | NULL    |       |
+| salary     | float       | YES  |     | NULL    |       |
+| commission | float       | YES  |     | NULL    |       |
+| deptno     | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+8 rows in set (0.01 sec)
+
+mysql> insert into employee values(7369,"smith","cleark",7902,'1980-12-17',800,300,20),(7499,"allen","salesman",7698,'1981-02-12',1600,300,30),(7569,"ankush","hod",7332,'1979-12-01',2000,200,40);
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++-------+---------+----------+------+------------+--------+------------+--------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+----------+------+------------+--------+------------+--------+
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 |
++-------+---------+----------+------+------------+--------+------------+--------+
+3 rows in set (0.00 sec)
+
+mysql> create table dept(deptno int,dname varchar(20),location varchar(20));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc dept;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| deptno   | int         | YES  |     | NULL    |       |
+| dname    | varchar(20) | YES  |     | NULL    |       |
+| location | varchar(20) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> insert into dept values(10,"accounting","newyork"),(20,"research","dallas"),(30,"sales","chicago");
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select *from dept;
++--------+------------+----------+
+| deptno | dname      | location |
++--------+------------+----------+
+|     10 | accounting | newyork  |
+|     20 | research   | dallas   |
+|     30 | sales      | chicago  |
++--------+------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select empname,job,salary*12 as annual_salary from employee;
++---------+----------+---------------+
+| empname | job      | annual_salary |
++---------+----------+---------------+
+| smith   | cleark   |          9600 |
+| allen   | salesman |         19200 |
+| ankush  | hod      |         24000 |
++---------+----------+---------------+
+3 rows in set (0.01 sec)
+
+mysql> delete from employee where empname like 'a%' or empname like 'r%';
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> select *from employee;
++-------+---------+--------+------+------------+--------+------------+--------+
+| empno | empname | job    | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+--------+------+------------+--------+------------+--------+
+|  7369 | smith   | cleark | 7902 | 1980-12-17 |    800 |        300 |     20 |
++-------+---------+--------+------+------------+--------+------------+--------+
+1 row in set (0.00 sec)
+
+mysql> insert into employee values(7000,"karan","bigb",7902,'1980-12-17',2800,400,60);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from employee;
++-------+---------+--------+------+------------+--------+------------+--------+
+| empno | empname | job    | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+--------+------+------------+--------+------------+--------+
+|  7000 | karan   | bigb   | 7902 | 1980-12-17 |   2800 |        400 |     60 |
+|  7369 | smith   | cleark | 7902 | 1980-12-17 |    800 |        300 |     20 |
++-------+---------+--------+------+------------+--------+------------+--------+
+2 rows in set (0.00 sec)
+
+mysql> update employee set salary= salary+(salary*0.30) where empno=7000;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++-------+---------+--------+------+------------+--------+------------+--------+
+| empno | empname | job    | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+--------+------+------------+--------+------------+--------+
+|  7000 | karan   | bigb   | 7902 | 1980-12-17 |   3640 |        400 |     60 |
+|  7369 | smith   | cleark | 7902 | 1980-12-17 |    800 |        300 |     20 |
++-------+---------+--------+------+------------+--------+------------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select hierdate sum(salary) , max(salary), min(salary), avg(salary) from employee group by hierdate;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sum(salary) , max(salary), min(salary), avg(salary) from employee group by hierd' at line 1
+mysql> select hierdate, sum(salary) , max(salary), min(salary), avg(salary) from employee group by hierdate;
++------------+-------------+-------------+-------------+-------------+
+| hierdate   | sum(salary) | max(salary) | min(salary) | avg(salary) |
++------------+-------------+-------------+-------------+-------------+
+| 1980-12-17 |        4440 |        3640 |         800 |        2220 |
++------------+-------------+-------------+-------------+-------------+
+1 row in set (0.01 sec)
+
+mysql> insert into employee values(7679,"ronak","cleark",7901,'1983-12-17',1800,100,12),(7499,"allen","salesman",7698,'1981-02-12',1600,300,30),(7569,"ankush","hod",7332,'1979-12-01',2000,200,40);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++-------+---------+----------+------+------------+--------+------------+--------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+----------+------+------------+--------+------------+--------+
+|  7000 | karan   | bigb     | 7902 | 1980-12-17 |   3640 |        400 |     60 |
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 |
++-------+---------+----------+------+------------+--------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> select *from employee where empname like'%t';
+Empty set (0.00 sec)
+
+mysql> select *from employee where salary<(select salary from employee where empname="ankush");
++-------+---------+----------+------+------------+--------+------------+--------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+----------+------+------------+--------+------------+--------+
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 |
++-------+---------+----------+------+------------+--------+------------+--------+
+3 rows in set (0.03 sec)
+
+mysql> select * from employee where salary between 1000 and 2000;
++-------+---------+----------+------+------------+--------+------------+--------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+----------+------+------------+--------+------------+--------+
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 |
++-------+---------+----------+------+------------+--------+------------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select *from employee where deptno in(30,40,10);
++-------+---------+----------+------+------------+--------+------------+--------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno |
++-------+---------+----------+------+------------+--------+------------+--------+
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 |
++-------+---------+----------+------+------------+--------+------------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select *from employee where job="clear" and salary>1000;
+Empty set (0.00 sec)
+
+mysql> select *from employee where job="clear" and commission>50 order by salary desc;
+Empty set (0.00 sec)
+
+mysql> select *from employee where job="clear" and commission>100 order by salary asc;
+Empty set (0.00 sec)
+
+mysql> select *from employee where job="clear" and salary>100 order by salary asc;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> alter table employee add colunm skill varchar(20);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'skill varchar(20)' at line 1
+mysql> alter table employee add(skill varchar(20),pay_rate number(10,2));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'number(10,2))' at line 1
+mysql> alter table employee add(skill varchar(20),pay_rate int);
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employee;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| empno      | int         | NO   | PRI | NULL    |       |
+| empname    | varchar(20) | YES  |     | NULL    |       |
+| job        | varchar(20) | YES  |     | NULL    |       |
+| mgr        | int         | YES  |     | NULL    |       |
+| hierdate   | date        | YES  |     | NULL    |       |
+| salary     | float       | YES  |     | NULL    |       |
+| commission | float       | YES  |     | NULL    |       |
+| deptno     | int         | YES  |     | NULL    |       |
+| skill      | varchar(20) | YES  |     | NULL    |       |
+| pay_rate   | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+10 rows in set (0.00 sec)
+
+mysql> select *from employee;
++-------+---------+----------+------+------------+--------+------------+--------+-------+----------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno | skill | pay_rate |
++-------+---------+----------+------+------------+--------+------------+--------+-------+----------+
+|  7000 | karan   | bigb     | 7902 | 1980-12-17 |   3640 |        400 |     60 | NULL  |     NULL |
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 | NULL  |     NULL |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 | NULL  |     NULL |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 | NULL  |     NULL |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 | NULL  |     NULL |
++-------+---------+----------+------+------------+--------+------------+--------+-------+----------+
+5 rows in set (0.00 sec)
+
+mysql> update table set skill="management" where empname="karan";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table set skill="management" where empname="karan"' at line 1
+mysql> update employee set skill="management" where empname="karan";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set skill="data" where empname="smith";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set skill="communication" where empname="allen";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set skill="direction" where empname="ankush";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set skill="datahandling" where empname="ronak";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno | skill         | pay_rate |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+|  7000 | karan   | bigb     | 7902 | 1980-12-17 |   3640 |        400 |     60 | management    |     NULL |
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 | data          |     NULL |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 | communication |     NULL |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 | direction     |     NULL |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 | datahandling  |     NULL |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> update employee set pay_rate=20 where empname="ronak";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set pay_rate=30 where empname="ankush";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set pay_rate=10 where empname="allen";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set pay_rate=35 where empname="smith";
+Query OK, 1 row affected (0.16 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set pay_rate=50 where empname="karan";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno | skill         | pay_rate |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+|  7000 | karan   | bigb     | 7902 | 1980-12-17 |   3640 |        400 |     60 | management    |       50 |
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 | data          |       35 |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 | communication |       10 |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 | direction     |       30 |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 | datahandling  |       20 |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> create table duty_allocation(posting_no int , empno int,day varchar(20),shift varchar(20));
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> alter table duty_allocation add constraint fk_empno foreign key(empno) references employee(empno);
+Query OK, 0 rows affected (0.15 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc duty_allocation;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| posting_no | int         | YES  |     | NULL    |       |
+| empno      | int         | YES  | MUL | NULL    |       |
+| day        | varchar(20) | YES  |     | NULL    |       |
+| shift      | varchar(20) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> insert into duty_allocation values(101,7000,"monday","day"),(102,7369,"tuesday","day"),(103,7679,"wednesday","night");
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select *from duty_allocation;
++------------+-------+-----------+-------+
+| posting_no | empno | day       | shift |
++------------+-------+-----------+-------+
+|        101 |  7000 | monday    | day   |
+|        102 |  7369 | tuesday   | day   |
+|        103 |  7679 | wednesday | night |
++------------+-------+-----------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select *from duty_allocation where empno=7000 and day between date '1986-04-01' and date '1886-04-30';
+Empty set, 2 warnings (0.00 sec)
+
+mysql> select *from employee where pay_rate>=(select pay_rate from employee where empname="karan");
++-------+---------+------+------+------------+--------+------------+--------+------------+----------+
+| empno | empname | job  | mgr  | hierdate   | salary | commission | deptno | skill      | pay_rate |
++-------+---------+------+------+------------+--------+------------+--------+------------+----------+
+|  7000 | karan   | bigb | 7902 | 1980-12-17 |   3640 |        400 |     60 | management |       50 |
++-------+---------+------+------+------------+--------+------------+--------+------------+----------+
+1 row in set (0.01 sec)
+
+mysql> select min(pay_rate) from employee;
++---------------+
+| min(pay_rate) |
++---------------+
+|            10 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select count(shift) from duty_allocation;
++--------------+
+| count(shift) |
++--------------+
+|            3 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select *from duty_allocation;
++------------+-------+-----------+-------+
+| posting_no | empno | day       | shift |
++------------+-------+-----------+-------+
+|        101 |  7000 | monday    | day   |
+|        102 |  7369 | tuesday   | day   |
+|        103 |  7679 | wednesday | night |
++------------+-------+-----------+-------+
+3 rows in set (0.00 sec)
+
+mysql> update employee set pay_rate=25000 , skill="timepass" where empno=7000;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno | skill         | pay_rate |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+|  7000 | karan   | bigb     | 7902 | 1980-12-17 |   3640 |        400 |     60 | timepass      |    25000 |
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 | data          |       35 |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 | communication |       10 |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 | direction     |       30 |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 | datahandling  |       20 |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> create view emp_duty_view as select empno, empname,skill,hierdate from employee;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select *from emp_duty_view;
++-------+---------+---------------+------------+
+| empno | empname | skill         | hierdate   |
++-------+---------+---------------+------------+
+|  7000 | karan   | timepass      | 1980-12-17 |
+|  7369 | smith   | data          | 1980-12-17 |
+|  7499 | allen   | communication | 1981-02-12 |
+|  7569 | ankush  | direction     | 1979-12-01 |
+|  7679 | ronak   | datahandling  | 1983-12-17 |
++-------+---------+---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> update emp_duty_view set empname="pratap" where skill="timepass";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select*from emp_duty_view;
++-------+---------+---------------+------------+
+| empno | empname | skill         | hierdate   |
++-------+---------+---------------+------------+
+|  7000 | pratap  | timepass      | 1980-12-17 |
+|  7369 | smith   | data          | 1980-12-17 |
+|  7499 | allen   | communication | 1981-02-12 |
+|  7569 | ankush  | direction     | 1979-12-01 |
+|  7679 | ronak   | datahandling  | 1983-12-17 |
++-------+---------+---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select *from employee;
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+| empno | empname | job      | mgr  | hierdate   | salary | commission | deptno | skill         | pay_rate |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+|  7000 | pratap  | bigb     | 7902 | 1980-12-17 |   3640 |        400 |     60 | timepass      |    25000 |
+|  7369 | smith   | cleark   | 7902 | 1980-12-17 |    800 |        300 |     20 | data          |       35 |
+|  7499 | allen   | salesman | 7698 | 1981-02-12 |   1600 |        300 |     30 | communication |       10 |
+|  7569 | ankush  | hod      | 7332 | 1979-12-01 |   2000 |        200 |     40 | direction     |       30 |
+|  7679 | ronak   | cleark   | 7901 | 1983-12-17 |   1800 |        100 |     12 | datahandling  |       20 |
++-------+---------+----------+------+------------+--------+------------+--------+---------------+----------+
+5 rows in set (0.00 sec)
+
+mysql> exit;
+Bye
+
+C:\Users\om sai>
+
+C:\Users\om sai>
+
+C:\Users\om sai>
+
+C:\Users\om sai>
