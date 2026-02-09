@@ -1,0 +1,479 @@
+Microsoft Windows [Version 10.0.22621.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\om sai>mysql -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE company;
+ERROR 1007 (HY000): Can't create database 'company'; database exists
+mysql> create database comp;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE comp;
+Database changed
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| blood_bank_db      |
+| comp               |
+| company            |
+| emp                |
+| information_schema |
+| mysql              |
+| new_schema         |
+| newdb              |
+| performance_schema |
+| school             |
+| stud               |
+| student            |
+| students           |
+| sys                |
+| ved                |
+| wellness           |
++--------------------+
+16 rows in set (0.01 sec)
+
+mysql> CREATE TABLE emp (
+    ->   empno INT PRIMARY KEY,
+    ->   ename VARCHAR(20),
+    ->   job VARCHAR(20),
+    ->   sal INT,
+    ->   hiredate DATE,
+    ->   deptno INT,
+    ->   comm INT
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc emp;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| empno    | int         | NO   | PRI | NULL    |       |
+| ename    | varchar(20) | YES  |     | NULL    |       |
+| job      | varchar(20) | YES  |     | NULL    |       |
+| sal      | int         | YES  |     | NULL    |       |
+| hiredate | date        | YES  |     | NULL    |       |
+| deptno   | int         | YES  |     | NULL    |       |
+| comm     | int         | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+7 rows in set (0.01 sec)
+
+mysql> INSERT INTO emp VALUES
+    -> (7000,'ANKUSH','MANAGER',20000,'1986-04-10',10,1000),
+    -> (7001,'AMIT','CLERK',6000,'1986-04-12',30,600),
+    -> (7002,'ROHIT','CLERK',5500,'1987-05-15',40,400),
+    -> (7003,'SUMIT','ANALYST',12000,'1986-04-10',10,NULL),
+    -> (7004,'VIKAS','CLERK',4500,'1988-06-20',30,800);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select *from emp;
++-------+--------+---------+-------+------------+--------+------+
+| empno | ename  | job     | sal   | hiredate   | deptno | comm |
++-------+--------+---------+-------+------------+--------+------+
+|  7000 | ANKUSH | MANAGER | 20000 | 1986-04-10 |     10 | 1000 |
+|  7001 | AMIT   | CLERK   |  6000 | 1986-04-12 |     30 |  600 |
+|  7002 | ROHIT  | CLERK   |  5500 | 1987-05-15 |     40 |  400 |
+|  7003 | SUMIT  | ANALYST | 12000 | 1986-04-10 |     10 | NULL |
+|  7004 | VIKAS  | CLERK   |  4500 | 1988-06-20 |     30 |  800 |
++-------+--------+---------+-------+------------+--------+------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT ename, job, sal*12 AS annual_salary
+    -> FROM emp
+    -> ORDER BY job;
++--------+---------+---------------+
+| ename  | job     | annual_salary |
++--------+---------+---------------+
+| SUMIT  | ANALYST |        144000 |
+| AMIT   | CLERK   |         72000 |
+| ROHIT  | CLERK   |         66000 |
+| VIKAS  | CLERK   |         54000 |
+| ANKUSH | MANAGER |        240000 |
++--------+---------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> DELETE FROM emp
+    -> WHERE ename LIKE 'A%' OR ename LIKE 'R%';
+Query OK, 3 rows affected (0.02 sec)
+
+mysql> select *from emp;
++-------+-------+---------+-------+------------+--------+------+
+| empno | ename | job     | sal   | hiredate   | deptno | comm |
++-------+-------+---------+-------+------------+--------+------+
+|  7003 | SUMIT | ANALYST | 12000 | 1986-04-10 |     10 | NULL |
+|  7004 | VIKAS | CLERK   |  4500 | 1988-06-20 |     30 |  800 |
++-------+-------+---------+-------+------------+--------+------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE emp
+    -> SET sal = sal + sal*0.30
+    -> WHERE empno = 7000;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> select *from emp;
++-------+-------+---------+-------+------------+--------+------+
+| empno | ename | job     | sal   | hiredate   | deptno | comm |
++-------+-------+---------+-------+------------+--------+------+
+|  7003 | SUMIT | ANALYST | 12000 | 1986-04-10 |     10 | NULL |
+|  7004 | VIKAS | CLERK   |  4500 | 1988-06-20 |     30 |  800 |
++-------+-------+---------+-------+------------+--------+------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT hiredate,
+    -> SUM(sal), MAX(sal), MIN(sal), AVG(sal)
+    -> FROM emp
+    -> GROUP BY hiredate;
++------------+----------+----------+----------+------------+
+| hiredate   | SUM(sal) | MAX(sal) | MIN(sal) | AVG(sal)   |
++------------+----------+----------+----------+------------+
+| 1986-04-10 |    12000 |    12000 |    12000 | 12000.0000 |
+| 1988-06-20 |     4500 |     4500 |     4500 |  4500.0000 |
++------------+----------+----------+----------+------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT * FROM emp
+    -> WHERE ename LIKE '%T';
++-------+-------+---------+-------+------------+--------+------+
+| empno | ename | job     | sal   | hiredate   | deptno | comm |
++-------+-------+---------+-------+------------+--------+------+
+|  7003 | SUMIT | ANALYST | 12000 | 1986-04-10 |     10 | NULL |
++-------+-------+---------+-------+------------+--------+------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM emp
+    -> WHERE sal < (SELECT sal FROM emp WHERE ename='ANKUSH');
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM emp
+    -> WHERE sal BETWEEN 10000 AND 20000;
++-------+-------+---------+-------+------------+--------+------+
+| empno | ename | job     | sal   | hiredate   | deptno | comm |
++-------+-------+---------+-------+------------+--------+------+
+|  7003 | SUMIT | ANALYST | 12000 | 1986-04-10 |     10 | NULL |
++-------+-------+---------+-------+------------+--------+------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM emp
+    -> WHERE deptno IN (10,30,40);
++-------+-------+---------+-------+------------+--------+------+
+| empno | ename | job     | sal   | hiredate   | deptno | comm |
++-------+-------+---------+-------+------------+--------+------+
+|  7003 | SUMIT | ANALYST | 12000 | 1986-04-10 |     10 | NULL |
+|  7004 | VIKAS | CLERK   |  4500 | 1988-06-20 |     30 |  800 |
++-------+-------+---------+-------+------------+--------+------+
+2 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> SELECT * FROM emp
+    -> WHERE job='CLERK' AND sal>5000;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM emp
+    -> WHERE job='CLERK' AND comm>500
+    -> ORDER BY sal DESC;
++-------+-------+-------+------+------------+--------+------+
+| empno | ename | job   | sal  | hiredate   | deptno | comm |
++-------+-------+-------+------+------------+--------+------+
+|  7004 | VIKAS | CLERK | 4500 | 1988-06-20 |     30 |  800 |
++-------+-------+-------+------+------------+--------+------+
+1 row in set (0.00 sec)
+
+mysql> select *from emp;
++-------+-------+---------+-------+------------+--------+------+
+| empno | ename | job     | sal   | hiredate   | deptno | comm |
++-------+-------+---------+-------+------------+--------+------+
+|  7003 | SUMIT | ANALYST | 12000 | 1986-04-10 |     10 | NULL |
+|  7004 | VIKAS | CLERK   |  4500 | 1988-06-20 |     30 |  800 |
++-------+-------+---------+-------+------------+--------+------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> CREATE TABLE employee (
+    ->   emp_no INT PRIMARY KEY,
+    ->   emp_name VARCHAR(20),
+    ->   skill VARCHAR(20),
+    ->   pay_rate INT
+    -> );
+Query OK, 0 rows affected (0.52 sec)
+
+mysql> desc employee;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| emp_no   | int         | NO   | PRI | NULL    |       |
+| emp_name | varchar(20) | YES  |     | NULL    |       |
+| skill    | varchar(20) | YES  |     | NULL    |       |
+| pay_rate | int         | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO employee VALUES
+    -> (123459,'Vishal','Chef',12000),
+    -> (123460,'Ramesh','Cleaner',8000),
+    -> (123461,'Suresh','Chef',10000),
+    -> (123462,'Mahesh','Guard',7000);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select *from employee;
++--------+----------+---------+----------+
+| emp_no | emp_name | skill   | pay_rate |
++--------+----------+---------+----------+
+| 123459 | Vishal   | Chef    |    12000 |
+| 123460 | Ramesh   | Cleaner |     8000 |
+| 123461 | Suresh   | Chef    |    10000 |
+| 123462 | Mahesh   | Guard   |     7000 |
++--------+----------+---------+----------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> CREATE TABLE duty_allocation (
+    ->   posting_no INT,
+    ->   emp_no INT,
+    ->   day DATE,
+    ->   shift VARCHAR(10)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc duty_allocation;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| posting_no | int         | YES  |     | NULL    |       |
+| emp_no     | int         | YES  |     | NULL    |       |
+| day        | date        | YES  |     | NULL    |       |
+| shift      | varchar(10) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO duty_allocation VALUES
+    -> (1,123459,'1986-04-10','Morning'),
+    -> (2,123461,'1986-04-15','Night'),
+    -> (3,123462,'1986-05-01','Morning');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select *from duty_allocation;
++------------+--------+------------+---------+
+| posting_no | emp_no | day        | shift   |
++------------+--------+------------+---------+
+|          1 | 123459 | 1986-04-10 | Morning |
+|          2 | 123461 | 1986-04-15 | Night   |
+|          3 | 123462 | 1986-05-01 | Morning |
++------------+--------+------------+---------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM duty_allocation
+    -> WHERE emp_no=123461
+    -> AND day BETWEEN '1986-04-01' AND '1986-04-30';
++------------+--------+------------+-------+
+| posting_no | emp_no | day        | shift |
++------------+--------+------------+-------+
+|          2 | 123461 | 1986-04-15 | Night |
++------------+--------+------------+-------+
+1 row in set (0.00 sec)
+
+mysql> SELECT shift
+    -> FROM duty_allocation
+    -> WHERE emp_no = (
+    ->   SELECT emp_no
+    ->   FROM employee
+    ->   WHERE emp_name = 'Vishal'
+    -> );
++---------+
+| shift   |
++---------+
+| Morning |
++---------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM employee
+    -> WHERE pay_rate >=
+    -> (SELECT pay_rate FROM employee WHERE emp_name='Vishal');
++--------+----------+-------+----------+
+| emp_no | emp_name | skill | pay_rate |
++--------+----------+-------+----------+
+| 123459 | Vishal   | Chef  |    12000 |
++--------+----------+-------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT emp_name, pay_rate
+    -> FROM employee
+    -> WHERE emp_no <123460
+    -> AND pay_rate > ANY
+    -> (SELECT pay_rate FROM employee WHERE emp_no>=123460);
++----------+----------+
+| emp_name | pay_rate |
++----------+----------+
+| Vishal   |    12000 |
++----------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM employee
+    -> WHERE pay_rate =
+    -> (SELECT MIN(pay_rate) FROM employee);
++--------+----------+-------+----------+
+| emp_no | emp_name | skill | pay_rate |
++--------+----------+-------+----------+
+| 123462 | Mahesh   | Guard |     7000 |
++--------+----------+-------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT emp_name
+    -> FROM employee
+    -> WHERE skill = 'Chef'
+    -> AND emp_no IN (
+    ->   SELECT emp_no
+    ->   FROM duty_allocation
+    -> );
++----------+
+| emp_name |
++----------+
+| Vishal   |
+| Suresh   |
++----------+
+2 rows in set (0.00 sec)
+
+mysql> select *from duty_allocation;
++------------+--------+------------+---------+
+| posting_no | emp_no | day        | shift   |
++------------+--------+------------+---------+
+|          1 | 123459 | 1986-04-10 | Morning |
+|          2 | 123461 | 1986-04-15 | Night   |
+|          3 | 123462 | 1986-05-01 | Morning |
++------------+--------+------------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select *from employee;
++--------+----------+---------+----------+
+| emp_no | emp_name | skill   | pay_rate |
++--------+----------+---------+----------+
+| 123459 | Vishal   | Chef    |    12000 |
+| 123460 | Ramesh   | Cleaner |     8000 |
+| 123461 | Suresh   | Chef    |    10000 |
+| 123462 | Mahesh   | Guard   |     7000 |
++--------+----------+---------+----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT shift, COUNT(DISTINCT emp_no)
+    -> FROM duty_allocation
+    -> GROUP BY shift;
++---------+------------------------+
+| shift   | COUNT(DISTINCT emp_no) |
++---------+------------------------+
+| Morning |                      2 |
+| Night   |                      1 |
++---------+------------------------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE employee
+    -> SET pay_rate=15000
+    -> WHERE emp_no=123461;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from employee;
++--------+----------+---------+----------+
+| emp_no | emp_name | skill   | pay_rate |
++--------+----------+---------+----------+
+| 123459 | Vishal   | Chef    |    12000 |
+| 123460 | Ramesh   | Cleaner |     8000 |
+| 123461 | Suresh   | Chef    |    15000 |
+| 123462 | Mahesh   | Guard   |     7000 |
++--------+----------+---------+----------+
+4 rows in set (0.00 sec)
+
+mysql> CREATE VIEW emp_view AS
+    -> SELECT emp_no, emp_name, pay_rate
+    -> FROM employee;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> select *from emp_view;
++--------+----------+----------+
+| emp_no | emp_name | pay_rate |
++--------+----------+----------+
+| 123459 | Vishal   |    12000 |
+| 123460 | Ramesh   |     8000 |
+| 123461 | Suresh   |    15000 |
+| 123462 | Mahesh   |     7000 |
++--------+----------+----------+
+4 rows in set (0.00 sec)
+
+mysql> UPDATE emp_view
+    -> SET pay_rate = 18000
+    -> WHERE emp_no = 123461;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select *from emp_view;
++--------+----------+----------+
+| emp_no | emp_name | pay_rate |
++--------+----------+----------+
+| 123459 | Vishal   |    12000 |
+| 123460 | Ramesh   |     8000 |
+| 123461 | Suresh   |    18000 |
+| 123462 | Mahesh   |     7000 |
++--------+----------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select *from employee;
++--------+----------+---------+----------+
+| emp_no | emp_name | skill   | pay_rate |
++--------+----------+---------+----------+
+| 123459 | Vishal   | Chef    |    12000 |
+| 123460 | Ramesh   | Cleaner |     8000 |
+| 123461 | Suresh   | Chef    |    18000 |
+| 123462 | Mahesh   | Guard   |     7000 |
++--------+----------+---------+----------+
+4 rows in set (0.00 sec)
+
+mysql> delete from employee where emp_no=123460;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from employee;
++--------+----------+-------+----------+
+| emp_no | emp_name | skill | pay_rate |
++--------+----------+-------+----------+
+| 123459 | Vishal   | Chef  |    12000 |
+| 123461 | Suresh   | Chef  |    18000 |
+| 123462 | Mahesh   | Guard |     7000 |
++--------+----------+-------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select *from emp_view;
++--------+----------+----------+
+| emp_no | emp_name | pay_rate |
++--------+----------+----------+
+| 123459 | Vishal   |    12000 |
+| 123461 | Suresh   |    18000 |
+| 123462 | Mahesh   |     7000 |
++--------+----------+----------+
+3 rows in set (0.00 sec)
+
+mysql> exit
+Bye
+
+C:\Users\om sai>
